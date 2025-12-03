@@ -1,0 +1,100 @@
+using UnityEngine;
+using UnityEngine.UI;
+using System.Collections.Generic;
+
+public class JuegoStreamer : MonoBehaviour
+{
+    [System.Serializable]
+    public class Personaje
+    {
+        public string nombre;
+        public string actitud;
+        public string pngName;
+        public Sprite sprite;
+    }
+
+    public List<Personaje> personajes = new List<Personaje>();
+    public Personaje personajeActual;
+
+    // UI
+    public Image imgPersonaje;
+    public Text txtNombre;
+    public Text txtActitud;
+    public Text txtSeguidores;
+    public Text txtViewers;
+    public GameObject panelSeleccion;
+    public GameObject panelJuego;
+
+    int seguidores = 0;
+    int viewers = 0;
+
+    void Start()
+    {
+        CargarSprites();
+        panelJuego.SetActive(false);
+        panelSeleccion.SetActive(true);
+    }
+
+    void CargarSprites()
+    {
+        foreach (var p in personajes)
+        {
+            p.sprite = Resources.Load<Sprite>("Characters/" + p.pngName);
+        }
+    }
+
+    public void SeleccionarPersonaje(int index)
+    {
+        personajeActual = personajes[index];
+        ActualizarUI();
+        panelSeleccion.SetActive(false);
+        panelJuego.SetActive(true);
+    }
+
+    void ActualizarUI()
+    {
+        imgPersonaje.sprite = personajeActual.sprite;
+        txtNombre.text = personajeActual.nombre;
+        txtActitud.text = personajeActual.actitud;
+        txtSeguidores.text = "Seguidores: " + seguidores;
+        txtViewers.text = "Viewers: " + viewers;
+    }
+
+    public void BotonIniciarStream()
+    {
+        int extra = Random.Range(20, 80);
+        seguidores += extra;
+        viewers += Random.Range(10, 50);
+        EventoEspecial();
+        ActualizarUI();
+    }
+
+    void EventoEspecial()
+    {
+        if (personajeActual.nombre == "Yoonchae")
+        {
+            // No romance, porque es menor.
+            viewers += 30;
+        }
+
+        if (personajeActual.nombre == "Young Miko")
+        {
+            seguidores += 40;
+        }
+
+        if (personajeActual.nombre == "Megan")
+        {
+            viewers += 25;
+        }
+
+        if (personajeActual.nombre == "Omar")
+        {
+            seguidores += 15;
+        }
+
+        if (personajeActual.nombre == "Las Yeguas")
+        {
+            viewers += 60;
+        }
+    }
+}
